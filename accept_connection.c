@@ -42,7 +42,7 @@ static void accept_connection_thread_cb (GTask *task,gpointer source_object,gpoi
   g_task_return_pointer (task, retval,NULL);
 }
 
-static void accept_connection_data_free (gpointer *data){
+static void accept_connection_data_free (gpointer data){
  // free_param (data->param1);
   //free_param (data->param2);
   //g_free (data);
@@ -58,7 +58,7 @@ void accept_connection_async (GCancellable *cancellable,GAsyncReadyCallback call
   /* Cancellation should be handled manually using mechanisms specific to
    * some_blocking_function(). */
   g_task_set_return_on_cancel (task, FALSE);
-  g_task_set_task_data (task, data, (GDestroyNotify) join_multicast_data_free);
+  g_task_set_task_data (task, data, (GDestroyNotify) accept_connection_data_free);
   /* Run the task in a worker thread and return immediately while that continues
    * in the background. When it’s done it will call @callback in the current
    * thread default main context. */
